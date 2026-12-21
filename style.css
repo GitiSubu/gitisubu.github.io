@@ -1,0 +1,107 @@
+:root {
+  --ink: #1c352b;
+  --body: #37463e;
+  --paper: #faf8f0;
+  --line: #cfd3c6;
+  color: var(--ink);
+  background: var(--paper);
+  font: 16px/1.6 system-ui, sans-serif;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, dd { margin: 0 }
+.wrap { width: min(84%, 1152px); margin-inline: auto }
+img { display: block; max-width: 100%; height: auto }
+a { color: inherit; text-underline-offset: .23em }
+nav a, .links a, h3 a, dt a { text-decoration: none }
+a:hover, summary:hover { text-decoration: underline }
+:focus-visible { outline: 3px solid #b56a22; outline-offset: 5px }
+.external::after { content: ' ↗' / ''; font: .93em system-ui }
+header {
+  isolation: isolate;
+  position: relative;
+  background: #f5efe1;
+  min-height: clamp(570px, 44vw, 780px);
+}
+.valley {
+  position: absolute;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 66% 74%;
+}
+nav, .links, .brand, .button { display: flex; align-items: center }
+nav, .links { gap: 2rem; font-size: .96rem; font-weight: 550 }
+nav { padding-top: 1.65rem }
+.brand { margin-right: auto; gap: .6rem; font-size: 1.25rem; font-weight: 680; letter-spacing: -.04em }
+h1, h2, h3 { font: 400 2rem/1.1 Georgia, 'Times New Roman', serif; letter-spacing: -.04em }
+.intro { padding-block: clamp(84px, 7.5vw, 150px) 140px }
+h1 { font-size: clamp(4rem, 6.25vw, 6.75rem); letter-spacing: -.058em }
+h1 em { color: #425f46 }
+p, dd, ul { color: var(--body) }
+.intro p { max-width: 26em; font-size: clamp(1.08rem, 1.34vw, 1.3rem); margin: 1.3rem 0 2rem; text-wrap: pretty }
+.button { gap: 1.1rem; padding: .77rem 1.25rem; background: var(--ink); color: var(--paper); border-radius: 7px }
+.button:hover { background: #35533f; text-decoration: none }
+.button span { font-size: 1.25rem; line-height: 1 }
+section, footer { padding-block: clamp(48px, 5vw, 84px) }
+h2 { font-size: clamp(2.25rem, 3.4vw, 3.25rem); margin-bottom: 2rem }
+.grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2vw }
+article img { width: 100%; aspect-ratio: 1.96; object-fit: cover; border-radius: 9px }
+article { display: flex; flex-direction: column; align-items: flex-start }
+h3 { margin-block: 1.3rem .65rem; font-size: 1.9rem }
+h3 a::after { font-size: .65em }
+.more { margin-top: auto; padding-top: 1rem; font-size: .92rem; font-weight: 550 }
+details { margin-top: 2.3rem; border-block: 1px solid var(--line) }
+summary { display: flex; align-items: center; justify-content: space-between; cursor: pointer; padding-block: 1rem; font-weight: 550 }
+summary::-webkit-details-marker { display: none }
+summary::after { content: '+'; font: 1.45rem/1 system-ui }
+details[open] summary::after { content: '−' }
+dl { display: grid; grid-template-columns: 14rem 1fr; gap: 1rem; margin: .5rem 0 2rem }
+dt { font-weight: 600 }
+#about { padding-top: 1rem }
+.bio { display: grid; grid-template-columns: 24% 1fr; gap: 7%; align-items: start; max-width: 950px; margin-inline: auto }
+.bio img { border-radius: 50% }
+.bio p { margin-bottom: 1rem; font-size: 1.06rem }
+.bio details { margin-top: 1.5rem }
+.forest { display: block; margin: 4rem auto 0; max-width: 1060px }
+footer { background: #233c31; color: var(--paper) }
+footer .links a:last-child { margin-left: auto }
+@media (max-width: 970px) {
+  .wrap { width: 89% }
+  .intro p { max-width: 47vw }
+  header { min-height: 545px }
+  .valley { object-position: 66% bottom }
+  h1 { font-size: 6.7vw }
+  .links { gap: 1.25rem }
+  .grid { gap: 1rem }
+  article p { font-size: .94rem }
+}
+@media (max-width: 760px) {
+  nav { gap: 1.1rem; font-size: .88rem; padding-top: 1.2rem }
+  .brand { font-size: 1rem; gap: .32rem }
+  .brand img { width: 30px }
+  header { min-height: 0 }
+  .valley { top: auto; bottom: 0; height: 72vw; object-position: 80% bottom; mask-image: linear-gradient(transparent, black 26%) }
+  .intro { padding: 3.6rem 0 49vw }
+  h1 { font-size: 11.7vw }
+  .intro p { max-width: 28em; margin-block: 1rem 1.6rem; font-size: 1rem }
+  .links { font-size: .89rem; gap: 1.25rem; flex-wrap: wrap }
+  .button { padding: .72rem .9rem; gap: .55rem }
+  .grid, dl, .bio { grid-template-columns: 1fr }
+  .grid { gap: 2.5rem }
+  article p { font-size: 1rem }
+  .bio { gap: 1.5rem }
+  .bio img { width: 110px }
+  h2 { margin-bottom: 1.5rem }
+  dl { gap: .2rem }
+  dd { margin-bottom: .9rem }
+  .forest { margin-top: 2rem }
+}
+@media (max-width: 370px) {
+  nav, .links { gap: .8rem; font-size: .84rem }
+  .brand { font-size: 0 }
+  .button { padding-inline: .7rem }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+}
